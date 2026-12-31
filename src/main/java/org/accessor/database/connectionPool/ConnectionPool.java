@@ -1,7 +1,6 @@
 package org.accessor.database.connectionPool;
 
 import org.accessor.Configuration;
-import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
