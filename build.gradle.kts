@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.Hub3016"
-version = "1.0.2"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
