@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.Hub3016"
-version = "1.0.1"
+version = "1.0.2"
 
 repositories {
     mavenCentral()
@@ -21,6 +21,10 @@ java {
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
+            groupId = "com.github.Hub3016"
+            artifactId = "SqlAccessor"
+            version = "v1.0.2"
+
             from(components["java"])
         }
     }
