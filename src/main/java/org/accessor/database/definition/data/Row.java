@@ -2,7 +2,6 @@ package org.accessor.database.definition.data;
 
 import org.accessor.database.definition.struckture.Attribute;
 import org.accessor.database.definition.struckture.Table;
-import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,7 +39,7 @@ public class Row {
         return fields;
     }
 
-    public @Nullable Field<?> getField(Attribute attribute) {
+    public Field<?> getField(Attribute attribute) {
         for (Map.Entry<String, Field<?>> entry : rowData.entrySet()) {
             if (entry.getKey().equals(attribute.getName())) return entry.getValue();
         }
@@ -48,7 +47,7 @@ public class Row {
         return null;
     }
 
-    public @Nullable Field<?> getField(String attName) {
+    public Field<?> getField(String attName) {
         for (Map.Entry<String, Field<?>> entry : rowData.entrySet()) {
             if (entry.getKey().equals(attName)) return entry.getValue();
         }
