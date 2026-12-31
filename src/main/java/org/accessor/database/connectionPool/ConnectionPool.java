@@ -25,7 +25,7 @@ public class ConnectionPool {
         return null;
     }
 
-    private @Nullable static PoolConnection findAvailableValidConnection() {
+    private static PoolConnection findAvailableValidConnection() {
         for (PoolConnection connection : connections) if (checkAndHandleConnection(connection)) {
             return connection;
         }
