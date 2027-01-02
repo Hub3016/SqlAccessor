@@ -176,10 +176,11 @@ public class Accessor {
     }
 
     private static String buildUpdateSql(String tableName, ArrayList<Field<?>> fields, Condition condition) {
+        if (fields.isEmpty()) throw new IllegalArgumentException("No fields found!");
         StringBuilder set = new StringBuilder();
-        for (Field<?> field : fields) set.append(field.getAttribute().getName()).append(" = '").append(field.getFieldData().toString()).append("',");
-        set.delete(set.length()-2, set.length());
-        return "UPDATE " + tableName + " SET " + set + " " + condition.getAsString() + ";";
+        for (Field<?> field : fields) set.append(field.getAttribute().getName()).append(" = '").append(field.getFieldData()).append("', ");
+        set.delete(set.length() - 2, set.length());
+        return "UPDATE " + tableName + " SET " + set + " " + condition.getAsString();
     }
 
     private static String buildDeleteSql(String tableName, Condition condition) {
